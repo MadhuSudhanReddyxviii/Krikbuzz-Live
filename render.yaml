@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    numInstances: 1
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /data/krikbuzz.sqlite
+      - key: BALL_INTERVAL_MS
+        value: 3000
+      - key: AI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: AI_MODEL
+        value: openai/gpt-oss-20b
+      - key: AI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: krikbuzz-data
+      mountPath: /data
+      sizeGB: 5

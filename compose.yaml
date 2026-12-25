@@ -1,0 +1,19 @@
+services:
+  krikbuzz:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_PATH: /data/krikbuzz.sqlite
+      BALL_INTERVAL_MS: 3000
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.groq.com/openai/v1}
+      AI_MODEL: ${AI_MODEL:-openai/gpt-oss-20b}
+      AI_API_KEY: ${AI_API_KEY:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - krikbuzz-data:/data
+    restart: unless-stopped
+volumes:
+  krikbuzz-data:
